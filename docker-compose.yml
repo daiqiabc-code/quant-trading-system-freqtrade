@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    container_name: market_regime_bot
+    restart: unless-stopped
+    volumes:
+      - ./user_data:/freqtrade/user_data
+      - ./strategy_market_regime.py:/freqtrade/user_data/strategies/strategy_market_regime.py
+    ports:
+      - "127.0.0.1:8080:8080"
+    command: >
+      trade
+      --strategy MarketRegimeStrategy
+      --config /freqtrade/user_data/config.json
+      --db-url sqlite:////freqtrade/user_data/tradesv3.sqlite
